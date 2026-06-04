@@ -4,10 +4,10 @@ sidebarTitle: "Documentation Search"
 description: "Use `oh` to search the official Obsidian help documentation and `odd` to search the Obsidian plugin developer docs — both open results in your browser."
 ---
 
-Shimmering Obsidian provides two dedicated documentation search commands: `oh` for end-user help articles and `odd` for the plugin developer reference. Both commands query the live official documentation websites, so you always search the current content — no stale local index. Results open directly in your default browser or can be copied to the clipboard.
+Shimmering Obsidian provides two dedicated documentation search commands: `oh` for end-user help articles and `odd` for the plugin developer reference. Results open directly in your default browser or can be copied to the clipboard.
 
 <Note>
-  Both `oh` and `odd` fetch data from the internet at search time. Make sure you have an active network connection when using these commands.
+  Both `oh` and `odd` retrieve data over the network when first run. Alfred caches the results locally so subsequent searches are instant — make sure you have a network connection available for the initial load or to refresh stale results.
 </Note>
 
 ---
@@ -16,7 +16,7 @@ Shimmering Obsidian provides two dedicated documentation search commands: `oh` f
 
 **Keyword: `oh`**
 
-The `oh` command searches the official [Obsidian help documentation](https://help.obsidian.md/) — the same content found on `help.obsidian.md`. The search mimics the behavior of the documentation site itself, which means it matches against headings inside individual pages in addition to page titles. This lets you navigate directly to a specific section of a long help article rather than just the top of the page.
+The `oh` command searches the official [Obsidian help documentation](https://help.obsidian.md/). It works from a regularly-updated cached index of `help.obsidian.md`, so results are fast and reflect current content. The index includes page headings in addition to page titles, letting you navigate directly to a specific section of a long help article rather than just the top of the page.
 
 | Shortcut | Action |
 |---|---|
@@ -25,7 +25,7 @@ The `oh` command searches the official [Obsidian help documentation](https://hel
 
 ### Example queries
 
-```
+```text
 oh quick switcher        → finds the Quick Switcher core plugin page
 oh callout               → finds sections about callout blocks
 oh yaml frontmatter      → finds pages and headings related to YAML metadata
@@ -39,7 +39,7 @@ oh yaml frontmatter      → finds pages and headings related to YAML metadata
 
 The `odd` command searches the official [Obsidian developer documentation](https://docs.obsidian.md/Home) — the API and plugin-authoring reference hosted at `docs.obsidian.md`. It also includes the [CodeMirror 6 reference](https://codemirror.net/docs/ref/), since Obsidian's editor is built on CodeMirror and plugin authors frequently need to look up CodeMirror classes and functions alongside Obsidian's own API.
 
-Results are organised by category (shown in the subtitle), making it easy to distinguish between Obsidian API pages and CodeMirror reference entries at a glance.
+Results are organised by category (shown in the subtitle), making it easy to distinguish between Obsidian API pages and CodeMirror reference entries at a glance. Alfred caches the results for seven days so repeated searches stay fast.
 
 | Shortcut | Action |
 |---|---|
@@ -48,7 +48,7 @@ Results are organised by category (shown in the subtitle), making it easy to dis
 
 ### Example queries
 
-```
+```text
 odd vault               → finds Vault class reference and related guides
 odd workspace leaf      → finds WorkspaceLeaf API docs
 odd registerEvent       → finds event registration documentation
@@ -56,7 +56,7 @@ odd EditorView          → finds the CodeMirror EditorView class
 ```
 
 <Tip>
-  The `odd` search supports camelCase matching. Searching for `registerEvent` will also match `register event` and `register-event` — useful when you remember a method name but are unsure of the exact casing or separator used in the docs.
+  The `odd` search supports camelCase matching. Searching for `registerEvent` also matches `register event` and `register-event` — useful when you remember a method name but are unsure of the exact casing or separator used in the docs.
 </Tip>
 
 ---
@@ -67,7 +67,7 @@ odd EditorView          → finds the CodeMirror EditorView class
 |---|---|---|
 | Target audience | All Obsidian users | Plugin developers |
 | Documentation site | [help.obsidian.md](https://help.obsidian.md/) | [docs.obsidian.md](https://docs.obsidian.md/Home) + [codemirror.net/docs](https://codemirror.net/docs/ref/) |
-| Searches headings | Yes | Yes |
+| Searches headings | Yes | No — page-level only |
 | Open in browser | `⏎` | `⏎` |
 | Copy link | `⌥ + ⏎` | `⌥ + ⏎` |
-| Requires network | Yes | Yes |
+| Caching | Pre-built index (regularly updated) | Alfred cache, refreshed weekly |

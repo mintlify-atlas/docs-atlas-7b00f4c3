@@ -1,7 +1,7 @@
 ---
 title: "Jump to Any Obsidian Setting Tab Directly from Alfred"
 sidebarTitle: "Settings Search"
-description: "Use `o,` to search and instantly open any Obsidian setting tab — core settings, plugin settings, and the community plugin/theme browsers — with developer shortcuts."
+description: "Use `o,` in Alfred to open any Obsidian setting tab — core settings, plugin settings, community browsers, and developer shortcuts for plugin folders."
 ---
 
 The `o,` keyword lets you search every Obsidian setting tab by name and jump to it directly, without clicking through the settings sidebar. The search covers built-in Obsidian settings tabs, quick-access entries for the community plugin and theme browsers, and the settings pages for every community plugin you have installed in your vault.
@@ -18,7 +18,7 @@ The search covers three categories of results:
   <Card title="Obsidian Core Settings" icon="sliders">
     Built-in tabs such as **Editor**, **Files & Links**, **Appearance**, **Hotkeys**, **About**, and the **Core Plugins** list.
   </Card>
-  <Card title="Community Browsers" icon="browsers">
+  <Card title="Community Browsers" icon="store">
     Quick access to the **Plugin Browser**, **Theme Browser**, and **Community Plugins** page — useful for browsing without leaving Alfred.
   </Card>
   <Card title="Installed Plugin Settings" icon="puzzle-piece">
@@ -26,11 +26,13 @@ The search covers three categories of results:
   </Card>
 </CardGroup>
 
-Disabled community plugins are shown with a 🟥 badge in the subtitle so you can tell at a glance whether a plugin is active.
+Disabled community plugins are shown with a 🟥 badge in the subtitle so you can tell at a glance whether a plugin is active. Plugins detected as having a local `.git` folder are marked with ⚙️, indicating they are locally developed.
 
 ---
 
 ## Keyboard shortcuts
+
+The following shortcuts apply when a **community plugin** result is selected. They are not available for core Obsidian settings tabs or the plugin/theme browser entries.
 
 ### Standard actions
 
@@ -55,7 +57,7 @@ These actions are intended for plugin developers who have cloned a plugin's repo
 </Tip>
 
 <Note>
-  The Terminal shortcut (`⌘ + ⏎`) and `git pull` shortcut (`fn + ⏎`) only make sense for plugins whose folder contains a `.git` directory — i.e., repos you have cloned locally for development. They are harmless but have no effect on plugins installed through Obsidian's standard plugin manager. You can [change which terminal Alfred uses](https://www.alfredapp.com/help/features/terminal/) in Alfred's settings.
+  The Terminal shortcut (`⌘ + ⏎`) and `git pull` shortcut (`fn + ⏎`) only make sense for plugins whose folder contains a `.git` directory — i.e., repos you have cloned locally for development. They are harmless but have no useful effect on plugins installed through Obsidian's standard plugin manager. You can [change which terminal Alfred uses](https://www.alfredapp.com/help/features/terminal/) in Alfred's settings.
 </Note>
 
 ---
@@ -67,12 +69,12 @@ The following core Obsidian setting tabs are always available in the `o,` search
 | Tab | Matches |
 |---|---|
 | Editor | readable line length, brackets, spellcheck, dictionary, languages |
-| Files & Links | wikilinks, trash, path, attachments, excluded/ignored files |
-| Appearance | themes, snippets, CSS |
+| Files & Links | wikilinks, trash, path, attachments, excluded, ignored |
 | Hotkeys | keyboard shortcuts |
-| About | version, update, license, account |
-| Core Plugins | list of built-in plugins |
+| Appearance | themes, snippets, CSS |
+| About | version, update, help, license, insider, account |
+| Core Plugins | core plugins |
 | Community Plugins | community plugin management |
-| Plugin Browser | browse and install new plugins |
-| Theme Browser | browse and install community themes |
+| Plugin Browser | community plugins browser store |
+| Theme Browser | community themes browser store, appearance, CSS |
 | Update Community Plugins | trigger a plugin update check |

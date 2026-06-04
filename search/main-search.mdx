@@ -98,6 +98,10 @@ Press `⇧ + ⏎` on any `o` search result to open a link browser for that note.
 - **Backlinks** — notes that link back to the selected note
 - **External links** — web URLs referenced in the note
 
+<Note>
+  Unresolved internal links (links to notes that do not yet exist) are not displayed in the link browser.
+</Note>
+
 For internal links (outgoing and backlinks), all the same modifiers apply:
 
 | Shortcut | Action |
@@ -120,10 +124,6 @@ For external links:
   Because `⇧ + ⏎` is available on every internal link result, you can chain link-browsing steps to traverse your knowledge graph entirely from Alfred — no need to open Obsidian at all.
 </Tip>
 
-<Note>
-  Unresolved internal links (links to notes that do not yet exist) are not displayed in the link browser.
-</Note>
-
 ## Previewing notes via Quick Look
 
 Press `⇧` or `⌘ + Y` on any note result to open a Quick Look preview. Press the same key again to close it.
@@ -144,5 +144,5 @@ The `o` keyword can be configured as Alfred's [Fallback Search](https://www.alfr
 ## Excluded files
 
 <Note>
-  The `o` search respects the **Excluded files** list configured in Obsidian's settings. Files and folders added there are silently ignored. Regex-based exclusion filters defined in Obsidian are **not** supported — only plain path prefix filters take effect.
+  The `o` search respects the **Excluded files** list configured in Obsidian's settings. Files and folders added there are silently ignored. Regex-based exclusion filters do not work — only plain path-prefix entries take effect.
 </Note>

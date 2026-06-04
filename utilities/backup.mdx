@@ -35,7 +35,7 @@ The backup script runs the following steps in sequence:
 ### What is included and excluded
 
 | Item | Included in backup |
-|------|--------------------|
+|------|---|
 | All notes and attachments | ✅ Yes |
 | `.obsidian` config folder | ✅ Yes |
 | `.trash` folder | ✅ Yes |
@@ -58,8 +58,7 @@ For hands-free scheduled backups, you can trigger `obackup` programmatically usi
 
 ```applescript
 tell application id "com.runningwithcrayons.Alfred"
-	run trigger "backup-obsidian" in workflow
-	"de.chris-grieser.shimmering-obsidian"
+	run trigger "backup-obsidian" in workflow "de.chris-grieser.shimmering-obsidian"
 end tell
 ```
 
@@ -67,7 +66,7 @@ To suppress the confirmation sound that plays after a successful backup, pass `n
 
 ```applescript
 tell application id "com.runningwithcrayons.Alfred"
-	run trigger "backup-obsidian" in workflow "de.chris-grieser.shimmering-obsidian"
+	run trigger "backup-obsidian" in workflow "de.chris-grieser.shimmering-obsidian" ¬
 		with argument "no sound"
 end tell
 ```

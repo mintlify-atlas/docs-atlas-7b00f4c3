@@ -1,20 +1,20 @@
 ---
 title: "Capture OCR and Image Screenshots Directly into Obsidian"
 sidebarTitle: "Screenshots"
-description: "Use Alfred hotkeys to take OCR screenshots (converted to text notes via Tesseract) or image screenshots saved directly into your Obsidian vault."
+description: "Use Alfred hotkeys to take OCR screenshots (converted to text via Tesseract) or image screenshots saved and embedded directly into your Obsidian vault."
 ---
 
-Shimmering Obsidian includes two distinct screenshot hotkeys: one that captures a screen region and extracts its text via OCR, saving the result as a Markdown note, and one that saves the raw image as a PNG directly into your vault and embeds it in a running `Images.md` log. Both are triggered without leaving your current application.
+Shimmering Obsidian includes two distinct screenshot hotkeys: one that captures a screen region and extracts its text via OCR, appending the result to a Markdown note, and one that saves the raw image as a PNG directly into your vault and embeds it in a running `Images.md` log. Both are triggered without leaving your current application.
 
 ---
 
 ## OCR Screenshots
 
-The OCR screenshot feature lets you select any region of your screen and automatically convert whatever text appears there into a new Obsidian note — useful for capturing text from PDFs, slide decks, terminal windows, or any other source where copy-paste is unavailable.
+The OCR screenshot feature lets you select any region of your screen and automatically convert whatever text appears there into Markdown — useful for capturing text from PDFs, slide decks, terminal windows, or any other source where copy-paste is unavailable.
 
 **Trigger:** invoke the hotkey assigned to the OCR screenshot action in Alfred Preferences. This works just like macOS's built-in `⌘ ⇧ 4` shortcut — a crosshair cursor appears and you drag to select the region you want.
 
-After the selection is confirmed, Tesseract processes the image and the extracted text is appended to your OCR screenshot file (by default `OCR-Screenshots.md` in your vault root), then opened in Obsidian.
+After the selection is confirmed, Tesseract processes the image and the extracted text is **appended** to your OCR screenshot file (by default `OCR-Screenshots.md` in your vault root), then opened in Obsidian.
 
 ### Requirement: Install Tesseract
 
@@ -42,10 +42,6 @@ The workflow appends OCR'd text to a single file. By default this is `OCR-Screen
 |---|---|
 | `ocr_languages` | Tesseract language code(s) to use, e.g. `eng` or `eng+deu`. |
 | `ocr_screenshot_file` | Absolute or `~`-relative path to the file where OCR text is appended. Defaults to `{vault}/OCR-Screenshots.md`. |
-
-<Warning>
-  The first time you use either screenshot feature, macOS will ask Alfred for **Screen Recording** permission. If the screenshot appears blank or the feature silently fails, open **System Settings → Privacy & Security → Screen Recording** and make sure Alfred is enabled in the list.
-</Warning>
 
 ---
 
@@ -79,7 +75,7 @@ After saving the PNG, the workflow appends an Obsidian image embed to `Images.md
 ![[Screenshot 2024-06-15 14-23-07.png]]
 ```
 
-If `Images.md` does not yet exist, it is created. If it already exists, the embed is appended to the end — so every screenshot you take accumulates in one place in chronological order.
+If `Images.md` does not yet exist, it is created automatically. If it already exists, the embed is appended to the end — so every screenshot you take accumulates in one place in chronological order.
 
 <Tip>
   This append behaviour makes the image screenshot feature well-suited for live note-taking during lectures or presentations. Trigger the hotkey in quick succession to build up a visual record in `Images.md` without stopping to organise files between captures.

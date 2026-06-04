@@ -1,5 +1,5 @@
 ---
-title: "Shimmering Obsidian: Alfred Workflow for Obsidian"
+title: "Shimmering Obsidian: An Alfred Workflow for Obsidian"
 sidebarTitle: "Home"
 description: "Control your Obsidian vault from Alfred with dozens of features — search notes, create entries, switch vaults, capture screenshots, and more."
 ---
@@ -46,7 +46,7 @@ Shimmering Obsidian is an Alfred workflow that gives you powerful, keyboard-driv
     Capture screen regions and convert them to text notes via Tesseract.
   </Card>
   <Card title="Workspace Switcher" icon="layer-group" href="/utilities/workspace-vault-switcher">
-    Save, load, and switch Obsidian workspaces without touching the mouse.
+    Switch to a workspace and save, load, or delete Obsidian workspaces.
   </Card>
   <Card title="Plugin Search" icon="puzzle-piece" href="/obsidian/plugin-theme-search">
     Browse and open community plugins and themes from Alfred.
@@ -59,14 +59,14 @@ Shimmering Obsidian is an Alfred workflow that gives you powerful, keyboard-driv
   <Step title="Install required Obsidian plugins">
     Install and enable the [Advanced URI](https://obsidian.md/plugins?id=obsidian-advanced-uri) and [Metadata Extractor](https://obsidian.md/plugins?id=metadata-extractor) plugins from the Obsidian community plugin browser.
   </Step>
-  <Step title="Configure Metadata Extractor">
-    In the Metadata Extractor plugin settings, enable **Write JSON files automatically when Obsidian launches** and set a reasonable refresh frequency (e.g., 30 minutes). Restart Obsidian.
-  </Step>
   <Step title="Download and install the workflow">
     Download the latest `.alfredworkflow` file from the [GitHub releases page](https://github.com/chrisgrieser/shimmering-obsidian/releases/latest) and double-click it to install in Alfred.
   </Step>
   <Step title="Set your vault path">
     Open the workflow configuration in Alfred and set the `vault_path` variable to the absolute path of your Obsidian vault.
+  </Step>
+  <Step title="Configure Metadata Extractor">
+    In the Metadata Extractor plugin settings, enable **Write JSON files automatically when Obsidian launches** and set a reasonable refresh frequency (e.g., 30 minutes). Restart Obsidian.
   </Step>
 </Steps>
 

@@ -1,7 +1,7 @@
 ---
-title: "Search Obsidian Community Plugins and Themes from Alfred"
+title: "Search Obsidian Community Plugins and Themes in Alfred"
 sidebarTitle: "Plugin & Theme Search"
-description: "Use `op` to search all community plugins and themes in Alfred — open GitHub repos, install directly in Obsidian, or preview theme screenshots with Quick Look."
+description: "Use `op` in Alfred to search all officially listed Obsidian plugins and themes — open GitHub repos, preview screenshots, or copy Obsidian URIs."
 ---
 
 The `op` keyword gives you a single, unified search across every officially listed Obsidian community plugin and community theme. Results pull live data from the [obsidian-releases](https://github.com/obsidianmd/obsidian-releases) repository, so you always see the current plugin list with up-to-date download counts. Plugins that are only available via GitHub or are still under review by the Obsidian team are intentionally excluded — only items that have passed the official community review process appear here.
@@ -14,8 +14,8 @@ Type `op` followed by any part of a plugin's name, ID, description, or author to
 |---|---|
 | `⏎` | Open the plugin's GitHub repository in your default browser |
 | `⌘ + ⏎` | Open the plugin inside Obsidian's Community Plugin Browser |
-| `⌥ + ⏎` | Copy the plugin URI (`obsidian://show-plugin?id=…`) to the clipboard |
-| `⌘⌥ + ⏎` | Copy a shareable plugin link together with its description |
+| `⌥ + ⏎` | Copy the plugin's share link (`https://obsidian.md/plugins?id=…`) to the clipboard |
+| `⌘⌥ + ⏎` | Copy a Discord-ready plugin link together with its description |
 
 <Tip>
   Add the word `plugin` anywhere in your query to filter results to plugins only. For example, typing `op focus plugin` shows only plugins whose name or description contains "focus", with themes hidden from view.
@@ -35,8 +35,8 @@ Themes appear alongside plugins in the same `op` search. The active theme is mar
 |---|---|
 | `⏎` | Open the theme's GitHub repository in your default browser |
 | `⌘ + ⏎` | Open Obsidian's Theme Browser (there are no individual theme pages to link to directly) |
-| `⌥ + ⏎` | Copy the theme URI (`obsidian://show-theme?id=…`) to the clipboard |
-| `⌘⌥ + ⏎` | Copy a shareable theme link together with its description |
+| `⌥ + ⏎` | Copy the theme URI (`obsidian://show-theme?name=…`) to the clipboard |
+| `⌘⌥ + ⏎` | Copy a Discord-ready theme link together with its description |
 | `⇧` or `⌘ + Y` | Open a Quick Look preview of the theme's promo screenshot — press again to close |
 
 <Tip>
@@ -57,7 +57,7 @@ Because themes are visual by nature, Quick Look support is built in. Pressing `�
 
 By default `op` returns both plugins and themes in a single list. To narrow to one category, append the category keyword to your query:
 
-```
+```text
 op focus plugin   → only plugins matching "focus"
 op focus theme    → only themes matching "focus"
 ```

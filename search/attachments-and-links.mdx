@@ -26,7 +26,7 @@ The `oa` keyword searches all **non-Markdown files** in your vault: images, PDFs
 | `⇧` or `⌘ + Y` | Quick Look preview |
 
 <Note>
-  `⇧ + ⏎` attempts to open the attachment inside Obsidian. Obsidian can natively display [a range of file types](https://help.obsidian.md/Advanced+topics/Accepted+file+formats) including common image formats and PDFs. For any format Obsidian does not support, the file falls back to opening in the default macOS app instead.
+  `⇧ + ⏎` opens the attachment inside Obsidian rather than in the default macOS app. Obsidian can natively display [a range of file types](https://help.obsidian.md/Advanced+topics/Accepted+file+formats) including common image formats and PDFs. For any format Obsidian does not support, the file falls back to opening in the default macOS app instead.
 </Note>
 
 ## External links — `oe`
@@ -35,7 +35,7 @@ The `oa` keyword searches all **non-Markdown files** in your vault: images, PDFs
 oe <query>
 ```
 
-The `oe` keyword scans the Metadata Extractor's index and returns every external URL referenced anywhere across your entire vault. Search by URL fragment, domain name, or any keyword that appears in the link text.
+The `oe` keyword scans every Markdown file in your vault with `grep` and returns every external URL referenced anywhere across your entire vault. Search by URL fragment, domain name, or any keyword that appears in the link text.
 
 ### Keyboard modifiers
 
