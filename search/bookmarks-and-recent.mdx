@@ -1,0 +1,61 @@
+---
+title: "Search Bookmarked Files and Recent Notes in Alfred"
+sidebarTitle: "Bookmarks & Recent"
+description: "Use `ob` to search Obsidian bookmarks and saved searches, and `or` to jump to your 10 most recently opened notes — both with full modifier key support."
+---
+
+Two keywords give you instant access to the notes you care about most right now. `ob` surfaces your Obsidian bookmarks — both bookmarked files and saved search queries — so your curated highlights are always one Alfred trigger away. `or` lists the ten most recently opened notes, making it trivial to resume whatever you were working on last.
+
+## Bookmarks — `ob`
+
+```
+ob <query>
+```
+
+The `ob` keyword searches your bookmarked files and saved searches, as managed by Obsidian's [Bookmarks core plugin](https://help.obsidian.md/Plugins/Bookmarks).
+
+<Note>
+  The Bookmarks core plugin must be enabled in Obsidian for `ob` to return any results. Enable it under **Settings → Core plugins → Bookmarks**.
+</Note>
+
+### Bookmarked files
+
+When you select a bookmarked **file**, every modifier from the main `o` search is available:
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the file in Obsidian |
+| `⌘ + ⏎` | Open in a new tab *(configurable: new window or split)* |
+| `⌥ + ⏎` | Reveal the file in Finder |
+| `fn + ⏎` | Append content to the note *(prompts for text or uses clipboard)* |
+| `⌃ + ⏎` | Copy the Obsidian URI for the file to the clipboard |
+| `⇧ + ⏎` | Browse all links of the note |
+| `⇧` or `⌘ + Y` | Quick Look preview of the note |
+
+### Bookmarked searches
+
+When you select a bookmarked **search**, Obsidian opens its search pane with the saved query pre-filled — no modifiers required. This lets you keep complex search queries as named bookmarks and replay them instantly.
+
+## Recent files — `or`
+
+```
+or
+```
+
+The `or` keyword shows the ten most recently opened files from your active vault. No query is needed — just trigger `or` and pick the note you want to return to.
+
+All modifiers from the main `o` search work identically on recent file results:
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the file in Obsidian |
+| `⌘ + ⏎` | Open in a new tab *(configurable: new window or split)* |
+| `⌥ + ⏎` | Reveal the file in Finder |
+| `fn + ⏎` | Append content to the note *(prompts for text or uses clipboard)* |
+| `⌃ + ⏎` | Copy the Obsidian URI for the file to the clipboard |
+| `⇧ + ⏎` | Browse all links of the note |
+| `⇧` or `⌘ + Y` | Quick Look preview of the note |
+
+<Note>
+  The recent files list is read from Obsidian's `workspace.json` file. This file is only updated while Obsidian is running, so files opened in a previous session may not appear if Obsidian has not been launched since. If the file does not appear at all, ensure Obsidian has been opened at least once with the vault loaded.
+</Note>

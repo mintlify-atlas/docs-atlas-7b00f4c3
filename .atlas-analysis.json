@@ -1,0 +1,106 @@
+{
+  "projectType": "general",
+  "projectName": "Shimmering Obsidian",
+  "projectDescription": "An Alfred workflow with dozens of features for controlling your Obsidian vault from the macOS spotlight-style launcher.",
+  "theme": "almond",
+  "primaryColor": "#662c91",
+  "lightColor": "#adafb1",
+  "darkColor": "#362b37",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation"
+            ]
+          },
+          {
+            "group": "Search Features",
+            "pages": [
+              "search/main-search",
+              "search/tag-search",
+              "search/bookmarks-and-recent",
+              "search/attachments-and-links"
+            ]
+          },
+          {
+            "group": "Note Management",
+            "pages": [
+              "notes/create-notes",
+              "notes/scratchpad",
+              "notes/screenshots"
+            ]
+          },
+          {
+            "group": "Vault & Utilities",
+            "pages": [
+              "utilities/workspace-vault-switcher",
+              "utilities/backup",
+              "utilities/css-and-folders",
+              "utilities/update-plugins"
+            ]
+          },
+          {
+            "group": "Plugins, Themes & Settings",
+            "pages": [
+              "obsidian/plugin-theme-search",
+              "obsidian/settings-search",
+              "obsidian/documentation-search"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/cheat-sheet",
+              "reference/configuration",
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Alfred-based quick switcher for notes, aliases, folders, and headings",
+    "Smart query filters (filename, canvas, starred, recent, tag, heading level)",
+    "Tag search with drill-down to tagged notes",
+    "Bookmarked and recent file search",
+    "Attachment and external link search",
+    "Create new notes with template support",
+    "Scratchpad for quick text append via hotkey",
+    "OCR screenshot to note (Tesseract-powered)",
+    "Image screenshot saved directly into vault",
+    "Workspace switcher (save, load, delete workspaces)",
+    "Vault switcher (open in Obsidian, Finder, or Terminal)",
+    "Vault backup with configurable max backup count",
+    "CSS snippet browser and editor",
+    "Community plugin and theme search with Quick Look preview",
+    "Settings search to jump directly to any Obsidian setting tab",
+    "Obsidian help and developer documentation search",
+    "Plugin and metadata update command (oupdate)"
+  ],
+  "publicApiSurface": [
+    "o — Open files in vault (main quick switcher)",
+    "ot — Search tags and tagged notes",
+    "ob — Search bookmarked files and searches",
+    "or — Open recent files",
+    "oa — Search attachments",
+    "oe — Search all external links in the vault",
+    "on — Create a new note",
+    "oo — Append to / open scratchpad note",
+    "ow — Workspace switcher",
+    "ov — Vault switcher",
+    "obackup — Back up the vault",
+    "ocss — Access CSS snippet files",
+    "op — Search community plugins and themes",
+    "o, — Search and open Obsidian settings tabs",
+    "oh — Search official Obsidian documentation",
+    "odd — Search Obsidian plugin developer documentation",
+    "oupdate — Update plugins and refresh workflow metadata",
+    "o.obsidian / o.trash / oplugins / othemes / oapplicationsupport — Open special folders"
+  ]
+}

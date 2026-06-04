@@ -1,72 +1,84 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Shimmering Obsidian",
+  "theme": "almond",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#662c91",
+    "light": "#adafb1",
+    "dark": "#362b37"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
+  "favicon": "https://media.brand.dev/e5ca1600-00ea-4728-acb9-bca31fb30e55.png",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "https://media.brand.dev/9fc61cc3-6334-4d97-b6c3-4f73968f53a9.png",
+    "dark": "https://media.brand.dev/9fc61cc3-6334-4d97-b6c3-4f73968f53a9.png"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/chrisgrieser/shimmering-obsidian"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/chrisgrieser/shimmering-obsidian"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation"
+            ]
+          },
+          {
+            "group": "Search Features",
+            "pages": [
+              "search/main-search",
+              "search/tag-search",
+              "search/bookmarks-and-recent",
+              "search/attachments-and-links"
+            ]
+          },
+          {
+            "group": "Note Management",
+            "pages": [
+              "notes/create-notes",
+              "notes/scratchpad",
+              "notes/screenshots"
+            ]
+          },
+          {
+            "group": "Vault & Utilities",
+            "pages": [
+              "utilities/workspace-vault-switcher",
+              "utilities/backup",
+              "utilities/css-and-folders",
+              "utilities/update-plugins"
+            ]
+          },
+          {
+            "group": "Plugins, Themes & Settings",
+            "pages": [
+              "obsidian/plugin-theme-search",
+              "obsidian/settings-search",
+              "obsidian/documentation-search"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/cheat-sheet",
+              "reference/configuration",
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

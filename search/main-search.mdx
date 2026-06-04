@@ -1,0 +1,148 @@
+---
+title: "Alfred Quick Switcher for Obsidian Notes, Folders, and Headings"
+sidebarTitle: "Main Search"
+description: "Use the `o` keyword to search your entire Obsidian vault — notes, aliases, folders, headings, and canvases — with keyboard modifiers for every action."
+---
+
+The `o` keyword is the heart of Shimmering Obsidian. Trigger it from Alfred and you get a unified, real-time-filtered list of everything in your vault: notes, aliases, folder names, headings at every level, and canvas files — all in one place. You can open, preview, reveal, link-browse, or append to any result without ever touching your mouse.
+
+## How the search works
+
+Shimmering Obsidian does **not** scan your vault files directly. Instead it reads the JSON metadata files produced by the [Metadata Extractor](https://obsidian.md/plugins?id=metadata-extractor) plugin on a configurable schedule.
+
+<Info>
+  By default, the Metadata Extractor refreshes its JSON every 30 minutes. Notes created, renamed, or re-tagged within that window will not appear immediately. You can shorten the refresh interval in the Metadata Extractor plugin settings inside Obsidian, or trigger a manual refresh with `oupdate`.
+</Info>
+
+The three key JSON files the workflow reads are:
+
+- `metadata.json` — note filenames, aliases, tags, headings
+- `canvas.json` — canvas files
+- `workspace.json` — recently opened files
+
+## Main search keyword
+
+Type `o` followed by your query in Alfred. The search simultaneously covers notes (by filename), aliases, folder names, headings, and canvas files.
+
+```
+o <query>
+```
+
+### Keyboard modifiers
+
+Every search result supports a full set of keyboard modifiers:
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the file in Obsidian |
+| `⌘ + ⏎` | Open in a new tab *(configurable: new window or split)* |
+| `⌥ + ⏎` | Reveal the file in Finder |
+| `fn + ⏎` | Append content to the note *(prompts for text or uses clipboard)* |
+| `⌃ + ⏎` | Copy the Obsidian URI for the file to the clipboard |
+| `⇧ + ⏎` | Browse all links of the note *(outgoing, backlinks, external)* |
+| `⇧` or `⌘ + Y` | Quick Look preview of the note |
+
+<Tip>
+  There are additional workflow configuration settings for how notes are opened and how appended text is formatted. Check the workflow's configuration panel in Alfred for the full list.
+</Tip>
+
+## Smart queries
+
+You can narrow results by appending special filter words anywhere in your query. Alfred's fuzzy matching still applies to the rest of your search terms.
+
+| Filter word | What it shows |
+|---|---|
+| `filename` or `title` | Files only — no aliases, folders, or headings |
+| `canvas` | Canvas files only |
+| `starred` | Files you have starred/bookmarked |
+| `recent` | Recently opened files |
+| `#tag` | Files tagged with a specific tag, e.g. `o foobar #moc` |
+| `alias` | Aliases only |
+| `folder` | Folders only |
+| `heading` | All headings across the vault |
+| `h1`, `h2`, `h3` … | Headings of a specific level only |
+
+**Examples**
+
+```
+o obsidian filename   → notes whose filename contains "obsidian"
+o foobar #moc         → notes named "foobar" that are tagged #moc
+o weekly h2           → level-2 headings containing "weekly"
+o canvas              → all canvas files in the vault
+```
+
+<Tip>
+  If heading results crowd out your note results, you can suppress specific heading levels entirely in the workflow configuration (`h_lvl_ignore`).
+</Tip>
+
+## Folder browsing
+
+Selecting a **folder** result with `⏎` enters folder-browsing mode: Alfred now shows only the files and subfolders inside that folder. You can explore your entire vault directory tree this way.
+
+While browsing inside a folder two extra options appear at the bottom of the list:
+
+| Query / option | Action |
+|---|---|
+| `..` | Go up to the parent folder |
+| `new` | Create a new note in the current folder |
+
+<Note>
+  Notes created from within folder-browsing mode use the template note defined in the workflow configuration, the same template used by the `on` keyword.
+</Note>
+
+## Browse links of a note
+
+Press `⇧ + ⏎` on any `o` search result to open a link browser for that note. The list shows three categories of links:
+
+- **Outgoing links** — notes the selected note links to
+- **Backlinks** — notes that link back to the selected note
+- **External links** — web URLs referenced in the note
+
+For internal links (outgoing and backlinks), all the same modifiers apply:
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the linked note in Obsidian |
+| `⌘ + ⏎` | Open in a new tab |
+| `⌥ + ⏎` | Reveal in Finder |
+| `fn + ⏎` | Append content to the linked note |
+| `⌃ + ⏎` | Copy Obsidian URI |
+| `⇧ + ⏎` | Browse *that* note's links in turn |
+
+For external links:
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the URL in your default browser |
+| `⌥ + ⏎` | Copy the URL to the clipboard |
+
+<Tip>
+  Because `⇧ + ⏎` is available on every internal link result, you can chain link-browsing steps to traverse your knowledge graph entirely from Alfred — no need to open Obsidian at all.
+</Tip>
+
+<Note>
+  Unresolved internal links (links to notes that do not yet exist) are not displayed in the link browser.
+</Note>
+
+## Previewing notes via Quick Look
+
+Press `⇧` or `⌘ + Y` on any note result to open a Quick Look preview. Press the same key again to close it.
+
+Quick Look previews of Markdown files require one of the following tools to be installed:
+
+- **[QLMarkdown](https://github.com/sbarex/QLMarkdown)** — free, Markdown only. Requires a one-time setup: launch `QLMarkdown.app` at least once (right-click → Open to bypass Gatekeeper), then enable YAML front matter display in its Advanced Options.
+- **[Peek](https://apps.apple.com/app/peek-quick-look-extension/id1554235898)** — paid (around €5), supports Markdown plus a wide range of other file formats.
+
+<Tip>
+  To avoid accidentally triggering Quick Look when you mean to take a different action, disable the Shift key trigger in Alfred's settings under **Features → Previews**, and use `⌘ + Y` exclusively.
+</Tip>
+
+## Using `o` as Alfred's fallback search
+
+The `o` keyword can be configured as Alfred's [Fallback Search](https://www.alfredapp.com/help/features/default-results/fallback-searches/). When any Alfred search returns no results, the fallback kicks in and runs your query against your Obsidian vault automatically — a seamless way to reach your notes from anywhere.
+
+## Excluded files
+
+<Note>
+  The `o` search respects the **Excluded files** list configured in Obsidian's settings. Files and folders added there are silently ignored. Regex-based exclusion filters defined in Obsidian are **not** supported — only plain path prefix filters take effect.
+</Note>

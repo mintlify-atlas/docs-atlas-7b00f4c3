@@ -1,0 +1,113 @@
+---
+title: "Capture OCR and Image Screenshots Directly into Obsidian"
+sidebarTitle: "Screenshots"
+description: "Use Alfred hotkeys to take OCR screenshots (converted to text notes via Tesseract) or image screenshots saved directly into your Obsidian vault."
+---
+
+Shimmering Obsidian includes two distinct screenshot hotkeys: one that captures a screen region and extracts its text via OCR, saving the result as a Markdown note, and one that saves the raw image as a PNG directly into your vault and embeds it in a running `Images.md` log. Both are triggered without leaving your current application.
+
+---
+
+## OCR Screenshots
+
+The OCR screenshot feature lets you select any region of your screen and automatically convert whatever text appears there into a new Obsidian note — useful for capturing text from PDFs, slide decks, terminal windows, or any other source where copy-paste is unavailable.
+
+**Trigger:** invoke the hotkey assigned to the OCR screenshot action in Alfred Preferences. This works just like macOS's built-in `⌘ ⇧ 4` shortcut — a crosshair cursor appears and you drag to select the region you want.
+
+After the selection is confirmed, Tesseract processes the image and the extracted text is appended to your OCR screenshot file (by default `OCR-Screenshots.md` in your vault root), then opened in Obsidian.
+
+### Requirement: Install Tesseract
+
+The OCR feature depends on [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html), an open-source OCR engine. If you use Homebrew, install it with:
+
+```bash
+brew install tesseract tesseract-lang
+```
+
+The `tesseract-lang` package includes language data files for dozens of languages beyond English.
+
+### Language Configuration
+
+For best OCR accuracy, tell Tesseract which languages to expect. Set the `ocr_languages` workflow variable to the appropriate language code or codes. Use `+` to combine multiple languages — for example, `eng+deu` for English and German.
+
+You can look up the correct code for your language in the [Tesseract language data file list](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html).
+
+### Output File
+
+The workflow appends OCR'd text to a single file. By default this is `OCR-Screenshots.md` in your vault root. Configure `ocr_screenshot_file` in the workflow variables to redirect output to a different path (absolute or `~`-prefixed paths are supported).
+
+### Configuration Reference
+
+| Variable | Description |
+|---|---|
+| `ocr_languages` | Tesseract language code(s) to use, e.g. `eng` or `eng+deu`. |
+| `ocr_screenshot_file` | Absolute or `~`-relative path to the file where OCR text is appended. Defaults to `{vault}/OCR-Screenshots.md`. |
+
+<Warning>
+  The first time you use either screenshot feature, macOS will ask Alfred for **Screen Recording** permission. If the screenshot appears blank or the feature silently fails, open **System Settings → Privacy & Security → Screen Recording** and make sure Alfred is enabled in the list.
+</Warning>
+
+---
+
+## Image Screenshots
+
+The image screenshot feature captures a screen region as a PNG and saves it directly into your vault, then embeds the image in a dedicated `Images.md` note at your vault root.
+
+**Trigger:** invoke the hotkey assigned to the image screenshot action in Alfred Preferences (separate from the OCR hotkey). Select the region you want to capture the same way you would with `⌘ ⇧ 4`.
+
+### Filename and Save Location
+
+Every captured screenshot is named automatically using the date and time of capture:
+
+```
+Screenshot 2024-06-15 14-23-07.png
+```
+
+By default, screenshots are saved to:
+
+```
+{vault-path}/screenshots/
+```
+
+To change the save folder, set the `screenshot_path` workflow variable to the desired path (absolute or `~`-prefixed). The folder is created automatically if it does not exist.
+
+### Embedding in `Images.md`
+
+After saving the PNG, the workflow appends an Obsidian image embed to `Images.md` in your vault root:
+
+```md
+![[Screenshot 2024-06-15 14-23-07.png]]
+```
+
+If `Images.md` does not yet exist, it is created. If it already exists, the embed is appended to the end — so every screenshot you take accumulates in one place in chronological order.
+
+<Tip>
+  This append behaviour makes the image screenshot feature well-suited for live note-taking during lectures or presentations. Trigger the hotkey in quick succession to build up a visual record in `Images.md` without stopping to organise files between captures.
+</Tip>
+
+### Configuration Reference
+
+| Variable | Description |
+|---|---|
+| `screenshot_path` | Folder where PNG files are saved. Defaults to `{vault-path}/screenshots/`. Accepts absolute or `~`-prefixed paths. |
+
+---
+
+## Granting Screen Recording Permission
+
+Both screenshot features require Alfred to have permission to record the screen. macOS will prompt you the first time automatically, but if you missed the prompt or denied it, you can grant permission manually:
+
+<Steps>
+  <Step title="Open System Settings">
+    Click the Apple menu () and choose **System Settings**.
+  </Step>
+  <Step title="Navigate to Screen Recording">
+    Go to **Privacy & Security → Screen Recording**.
+  </Step>
+  <Step title="Enable Alfred">
+    Find **Alfred** in the list and toggle it on. If Alfred is not listed, click the **+** button and add it from your Applications folder.
+  </Step>
+  <Step title="Restart Alfred">
+    Quit and relaunch Alfred (or restart your Mac) for the permission change to take effect.
+  </Step>
+</Steps>

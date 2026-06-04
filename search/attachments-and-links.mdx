@@ -1,0 +1,50 @@
+---
+title: "Search Vault Attachments and External Links in Alfred"
+sidebarTitle: "Attachments & Links"
+description: "Use `oa` to find non-Markdown attachments in your vault, and `oe` to search every external URL referenced across all your notes."
+---
+
+Beyond Markdown notes, your vault likely contains images, PDFs, audio files, and other attachments — and your notes probably reference dozens of external web URLs. Two dedicated keywords surface these resources directly from Alfred: `oa` for local attachments and `oe` for every external link mentioned anywhere across your notes.
+
+## Attachments — `oa`
+
+```
+oa <query>
+```
+
+The `oa` keyword searches all **non-Markdown files** in your vault: images, PDFs, audio, video, spreadsheets, and any other attachment format you have stored alongside your notes.
+
+### Keyboard modifiers
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the attachment in its default macOS app *(Obsidian is not used)* |
+| `⌘ + ⏎` | Open in a new tab *(configurable: new window or split)* |
+| `⌥ + ⏎` | Reveal the file in Finder |
+| `⌃ + ⏎` | Copy the Obsidian URI for the file to the clipboard |
+| `⇧ + ⏎` | Open the file in Obsidian *(if Obsidian supports the format)* |
+| `⇧` or `⌘ + Y` | Quick Look preview |
+
+<Note>
+  `⇧ + ⏎` attempts to open the attachment inside Obsidian. Obsidian can natively display [a range of file types](https://help.obsidian.md/Advanced+topics/Accepted+file+formats) including common image formats and PDFs. For any format Obsidian does not support, the file falls back to opening in the default macOS app instead.
+</Note>
+
+## External links — `oe`
+
+```
+oe <query>
+```
+
+The `oe` keyword scans the Metadata Extractor's index and returns every external URL referenced anywhere across your entire vault. Search by URL fragment, domain name, or any keyword that appears in the link text.
+
+### Keyboard modifiers
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the URL in your default browser |
+| `⌘ + ⏎` | Reveal the link in Obsidian *(opens the note that contains the link)* |
+| `⌥ + ⏎` | Copy the URL to the clipboard |
+
+<Tip>
+  `oe` is a powerful way to audit the external references in your vault. Use it to find every note that links to a particular website, track down a URL you vaguely remember saving, or check whether any links point to domains you no longer trust — all without opening Obsidian or running a manual search.
+</Tip>

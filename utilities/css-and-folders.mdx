@@ -1,0 +1,42 @@
+---
+title: "Access CSS Snippets and Obsidian Folders from Alfred"
+sidebarTitle: "CSS & Folders"
+description: "Open Obsidian CSS snippet files in your editor with `ocss`, and jump directly to hidden Obsidian folders like .obsidian, .trash, plugins, and themes."
+---
+
+Obsidian stores a number of important files in hidden folders that are tedious to navigate to in Finder. Shimmering Obsidian surfaces both your CSS snippet files and the most commonly needed hidden directories as first-class Alfred commands, so you can reach them in seconds without leaving your keyboard.
+
+## CSS Snippets
+
+Type `ocss` in Alfred to see a list of every CSS file in your vault's snippets folder. Select any snippet and press `⏎` to open it in your default text editor.
+
+This is especially handy when you are iterating on custom appearance tweaks — tweak the file in your editor, save, and switch back to Obsidian to see the change take effect immediately (assuming the snippet is already enabled in **Settings → Appearance → CSS snippets**).
+
+<Tip>
+  Pair `ocss` with a lightweight editor like BBEdit or Nova set as your system
+  default for `.css` files to get syntax highlighting and instant file access
+  without any additional setup.
+</Tip>
+
+## Special Folder Access
+
+The following Alfred keywords each open a specific Obsidian-related folder directly in Finder. All paths are relative to the vault you are currently controlling.
+
+| Keyword | Folder opened |
+|---------|---------------|
+| `o.obsidian` | The hidden `.obsidian` configuration folder at your vault root |
+| `o.trash` | The hidden `.trash` folder at your vault root |
+| `oplugins` | The community plugins folder at `.obsidian/plugins` |
+| `othemes` | The themes folder at `.obsidian/themes` |
+| `oapplicationsupport` | Obsidian's global Application Support folder (`~/Library/Application Support/obsidian`) |
+
+These keywords are useful for manually inspecting plugin files, dropping in a theme folder, clearing out cached data, or recovering files you accidentally deleted inside Obsidian.
+
+<Note>
+  For `o.trash` to contain any files, you must configure Obsidian to send
+  deleted files to its own internal trash rather than the system Trash. Go to
+  **Settings → Files & Links → Deleted files** and select **Move to Obsidian
+  trash**. If this setting is set to **Move to system trash** or **Permanently
+  delete**, the `.trash` folder will remain empty and `o.trash` will open an
+  empty Finder window.
+</Note>

@@ -1,0 +1,65 @@
+---
+title: "Search Obsidian Tags and Browse Tagged Notes in Alfred"
+sidebarTitle: "Tag Search"
+description: "Use `ot` to display all vault tags in Alfred, then drill down to browse every note tagged with the selected tag — with full keyboard modifier support."
+---
+
+The `ot` keyword gives you a two-step tag navigator for your entire vault. First, Alfred presents a searchable list of every tag that appears anywhere in your notes. Select one and Alfred immediately shows every note carrying that tag — ready to open, preview, or act on with the same keyboard modifiers you already know from the main `o` search.
+
+## Keyword
+
+```
+ot <tag-query>
+```
+
+Type `ot` optionally followed by part of a tag name to filter the tag list. Alfred fuzzy-matches against all tags in the vault as reported by the Metadata Extractor plugin.
+
+## How it works
+
+<Steps>
+  <Step title="Search your tags">
+    Trigger `ot` in Alfred. A full list of every tag in the vault appears. Start typing to narrow the list down to matching tags.
+  </Step>
+  <Step title="Select a tag">
+    Press `⏎` on a tag to drill into it. Alfred now shows all notes that carry that tag.
+  </Step>
+  <Step title="Open a note">
+    Use any modifier key to act on the note, exactly as in the main `o` search.
+  </Step>
+</Steps>
+
+## Keyboard modifiers
+
+### On a tag result
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Show all notes with this tag |
+| `⌘ + ⏎` | Open Obsidian's search pane and search for this tag there |
+
+### On a note result (after selecting a tag)
+
+All modifiers from the main `o` search are available:
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the note in Obsidian |
+| `⌘ + ⏎` | Open in a new tab *(configurable: new window or split)* |
+| `⌥ + ⏎` | Reveal the note in Finder |
+| `fn + ⏎` | Append content to the note *(prompts for text or uses clipboard)* |
+| `⌃ + ⏎` | Copy the Obsidian URI for the note to the clipboard |
+| `⇧ + ⏎` | Browse all links of the note |
+| `⇧` or `⌘ + Y` | Quick Look preview of the note |
+
+## Nested tags
+
+Obsidian supports hierarchical nested tags such as `#project/active` and `#project/done`. The workflow configuration lets you decide how these appear in the `ot` list:
+
+- **Keep separate** — `#project/active` and `#project/done` appear as distinct entries.
+- **Merge with parent** — both are folded under `#project`, letting you select all notes tagged with any variant of that parent.
+
+Adjust this behaviour in the workflow's configuration panel in Alfred under the nested tag setting.
+
+<Tip>
+  Tag search is a fast way to navigate your vault by topic or status. Combine it with a consistent tagging scheme — for example `#status/inbox`, `#status/active`, `#status/done` — and `ot` becomes a lightweight project dashboard without leaving Alfred.
+</Tip>

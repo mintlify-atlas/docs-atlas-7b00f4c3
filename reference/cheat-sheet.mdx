@@ -1,0 +1,136 @@
+---
+title: "Shimmering Obsidian Alfred Keywords — Complete Cheat Sheet"
+sidebarTitle: "Cheat Sheet"
+description: "Quick reference for all Alfred keywords in Shimmering Obsidian: search, note creation, screenshots, vault utilities, plugin browsing, and more."
+---
+
+This page is the complete keyword reference for Shimmering Obsidian. Every Alfred keyword the workflow exposes is listed here, grouped by function, along with the keyboard modifiers that work across most commands. Keep this page open while you explore the workflow — once the shortcuts become muscle memory, you will rarely need to leave Alfred to interact with Obsidian.
+
+## Search & Navigation
+
+The core of Shimmering Obsidian is its Alfred-based quick switcher. These keywords let you find and open anything in your vault without Obsidian needing to be in the foreground.
+
+| Keyword | Description |
+|---------|-------------|
+| `o` | Open files — searches notes, aliases, folders, and headings combined |
+| `ot` | Search tags, then browse all notes carrying the selected tag |
+| `ob` | Search bookmarked files and saved searches |
+| `or` | Open recent files (last 10 opened) |
+| `oa` | Search attachments (non-Markdown files) in the vault |
+| `oe` | Search all external links across the entire vault |
+
+<Note>
+The `o` search also doubles as an [Alfred Fallback Search](https://www.alfredapp.com/help/features/default-results/fallback-searches/), appearing whenever a normal Alfred search returns no results.
+</Note>
+
+## Note Management
+
+These keywords let you capture ideas and create new notes at speed, without switching to Obsidian first.
+
+| Keyword | Description |
+|---------|-------------|
+| `on` | Create a new note — text typed after `on` becomes the filename |
+| `oo` | Append text to your scratchpad note, or open it directly |
+
+<Tip>
+Trigger the scratchpad via a hotkey (configured in Alfred Preferences) to append whatever text is currently selected in any application — ideal for capturing passages while reading.
+</Tip>
+
+## Vault & Utilities
+
+Day-to-day vault management, backups, and configuration access.
+
+| Keyword | Description |
+|---------|-------------|
+| `ow` | Workspace switcher — save, load, or delete Obsidian workspaces |
+| `ov` | Vault switcher — open any vault in Obsidian, Finder, or Terminal |
+| `obackup` | Back up the entire vault to a timestamped zip file |
+| `ocss` | Open CSS snippet files in your default text editor |
+| `oupdate` | Update community plugins and force-refresh workflow metadata |
+
+## Special Folders
+
+Quick access to hidden configuration folders inside your vault. All commands open the target folder in Finder.
+
+| Keyword | Description |
+|---------|-------------|
+| `o.obsidian` | Open the `.obsidian` config folder in Finder |
+| `o.trash` | Open the `.trash` folder in Finder |
+| `oplugins` | Open the plugins folder (`.obsidian/plugins`) in Finder |
+| `othemes` | Open the themes folder (`.obsidian/themes`) in Finder |
+| `oapplicationsupport` | Open Obsidian's Application Support folder in Finder |
+
+## Plugins & Settings
+
+Browse the community plugin and theme ecosystem, or jump directly to any Obsidian settings tab.
+
+| Keyword | Description |
+|---------|-------------|
+| `op` | Combined search of community plugins and community themes |
+| `o,` | Search and open any Obsidian settings tab (including installed plugin settings) |
+
+<Note>
+`o,` is a nod to the standard macOS shortcut `⌘ ,` for opening preferences.
+</Note>
+
+## Documentation
+
+Search official Obsidian documentation and developer docs without leaving Alfred.
+
+| Keyword | Description |
+|---------|-------------|
+| `oh` | Search the official Obsidian help documentation |
+| `odd` | Search the Obsidian plugin developer documentation |
+
+---
+
+## Keyboard Modifiers
+
+Most search results in Shimmering Obsidian respond to the same set of modifier keys. Learning these once gives you full control over every feature in the workflow.
+
+| Modifier | Action |
+|----------|--------|
+| `⏎` | Primary action — open the selected file in Obsidian |
+| `⌘ + ⏎` | Open in a new tab (configurable: new window or split) |
+| `⌥ + ⏎` | Reveal in Finder / copy URL (context-dependent) |
+| `fn + ⏎` | Append content to the selected note (prompt or clipboard) |
+| `⌃ + ⏎` | Copy Obsidian URI / copy plugin ID (context-dependent) |
+| `⇧ + ⏎` | Browse all links of a note / enable or disable plugin |
+| `⇧` or `⌘ + Y` | Quick Look preview of the selected note or theme screenshot |
+
+<Warning>
+To avoid accidentally triggering Quick Look, consider disabling the `⇧` activator in Alfred Preferences under **Features → Previews** and using `⌘ + Y` exclusively. This prevents the preview window from appearing when you are simply scrolling through results.
+</Warning>
+
+### Modifier behaviour by command
+
+Some commands have context-specific modifier overrides:
+
+<CardGroup cols={2}>
+  <Card title="External links (oe)" icon="link">
+    - `⏎` — Open link in browser
+    - `⌘ + ⏎` — Reveal the link in Obsidian
+    - `⌥ + ⏎` — Copy the URL to clipboard
+  </Card>
+  <Card title="Vault switcher (ov)" icon="vault">
+    - `⏎` — Open vault in Obsidian
+    - `⌥ + ⏎` — Open vault root in Finder
+    - `⌃ + ⏎` — Open vault root in Terminal
+    - `⇧ + ⏎` — Switch Alfred control to this vault
+  </Card>
+  <Card title="Plugin / settings search (o,)" icon="gear">
+    - `⏎` — Open settings tab directly
+    - `⌘ + ⏎` — Open plugin folder in Terminal
+    - `⌥ + ⏎` — Open plugin folder in Finder
+    - `⌃ + ⏎` — Copy plugin ID
+    - `⇧ + ⏎` — Enable or disable the plugin
+    - `fn + ⏎` — Run `git pull` in plugin directory
+  </Card>
+  <Card title="Plugin / theme browser (op)" icon="puzzle-piece">
+    - `⏎` — Open GitHub repository
+    - `⌘ + ⏎` — Open in Obsidian community browser
+    - `⌥ + ⏎` — Copy plugin or theme URI
+    - `⌘ + ⌥ + ⏎` — Copy link with description
+    - `⇧` or `⌘ + Y` — Quick Look theme screenshot
+  </Card>
+</CardGroup>

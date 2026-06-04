@@ -1,0 +1,78 @@
+---
+title: "Jump to Any Obsidian Setting Tab Directly from Alfred"
+sidebarTitle: "Settings Search"
+description: "Use `o,` to search and instantly open any Obsidian setting tab — core settings, plugin settings, and the community plugin/theme browsers — with developer shortcuts."
+---
+
+The `o,` keyword lets you search every Obsidian setting tab by name and jump to it directly, without clicking through the settings sidebar. The search covers built-in Obsidian settings tabs, quick-access entries for the community plugin and theme browsers, and the settings pages for every community plugin you have installed in your vault.
+
+<Tip>
+  The `o,` keyword mirrors the standard macOS keyboard shortcut `⌘ ,` used to open an app's settings — a helpful mnemonic for building the habit.
+</Tip>
+
+## What `o,` searches
+
+The search covers three categories of results:
+
+<CardGroup cols={3}>
+  <Card title="Obsidian Core Settings" icon="sliders">
+    Built-in tabs such as **Editor**, **Files & Links**, **Appearance**, **Hotkeys**, **About**, and the **Core Plugins** list.
+  </Card>
+  <Card title="Community Browsers" icon="browsers">
+    Quick access to the **Plugin Browser**, **Theme Browser**, and **Community Plugins** page — useful for browsing without leaving Alfred.
+  </Card>
+  <Card title="Installed Plugin Settings" icon="puzzle-piece">
+    Every community plugin installed in your vault appears as a result, so you can jump straight to that plugin's settings tab.
+  </Card>
+</CardGroup>
+
+Disabled community plugins are shown with a 🟥 badge in the subtitle so you can tell at a glance whether a plugin is active.
+
+---
+
+## Keyboard shortcuts
+
+### Standard actions
+
+| Shortcut | Action |
+|---|---|
+| `⏎` | Open the selected setting tab directly in Obsidian |
+| `⌥ + ⏎` | Open the plugin's local folder (`~/.obsidian/plugins/<id>/`) in Finder |
+| `⇧ + ⏎` | Toggle the plugin on or off (enable if disabled, disable if enabled) |
+
+### Developer shortcuts
+
+These actions are intended for plugin developers who have cloned a plugin's repository into their local plugin folder.
+
+| Shortcut | Action |
+|---|---|
+| `⌘ + ⏎` | Open the plugin's local folder in your default Terminal |
+| `⌃ + ⏎` | Copy the plugin's ID to the clipboard |
+| `fn + ⏎` | Run `git pull` inside the plugin's directory to pull the latest changes |
+
+<Tip>
+  Hold `⌃` while browsing results to see each plugin's ID displayed in the result subtitle before you commit to copying it.
+</Tip>
+
+<Note>
+  The Terminal shortcut (`⌘ + ⏎`) and `git pull` shortcut (`fn + ⏎`) only make sense for plugins whose folder contains a `.git` directory — i.e., repos you have cloned locally for development. They are harmless but have no effect on plugins installed through Obsidian's standard plugin manager. You can [change which terminal Alfred uses](https://www.alfredapp.com/help/features/terminal/) in Alfred's settings.
+</Note>
+
+---
+
+## Built-in settings tabs
+
+The following core Obsidian setting tabs are always available in the `o,` search, regardless of which plugins are installed:
+
+| Tab | Matches |
+|---|---|
+| Editor | readable line length, brackets, spellcheck, dictionary, languages |
+| Files & Links | wikilinks, trash, path, attachments, excluded/ignored files |
+| Appearance | themes, snippets, CSS |
+| Hotkeys | keyboard shortcuts |
+| About | version, update, license, account |
+| Core Plugins | list of built-in plugins |
+| Community Plugins | community plugin management |
+| Plugin Browser | browse and install new plugins |
+| Theme Browser | browse and install community themes |
+| Update Community Plugins | trigger a plugin update check |

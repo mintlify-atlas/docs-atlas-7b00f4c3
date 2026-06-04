@@ -1,0 +1,146 @@
+---
+title: "Configure Shimmering Obsidian Workflow Variables in Alfred"
+sidebarTitle: "Configuration"
+description: "Complete reference for all Shimmering Obsidian workflow configuration variables — vault path, note templates, scratchpad, backup, OCR, and search settings."
+---
+
+All settings for Shimmering Obsidian are configured directly inside Alfred — no separate configuration file or external app is needed. The workflow ships with sensible defaults so that most users only need to set a handful of values before everything works. As your usage deepens, the additional variables documented here let you tailor every aspect of the workflow to your personal setup.
+
+## Accessing the configuration panel
+
+Open Alfred Preferences, select **Workflows** in the sidebar, find **Shimmering Obsidian** in the workflow list, then click the **`[x] Configure Workflow`** button in the top-right corner of the workflow canvas. A panel slides open with all available variables grouped by feature.
+
+<Note>
+Changes take effect immediately — there is no save button and no need to restart Alfred or Obsidian.
+</Note>
+
+---
+
+## Core (required)
+
+These two variables must be set before the workflow can function. Everything else is optional.
+
+| Variable | Description |
+|----------|-------------|
+| `vault_path` | Absolute path to the Obsidian vault you want to control. Example: `/Users/jane/Documents/My Vault`. Use the file picker in the configuration panel to browse to the correct folder. |
+| `config_folder` | Name of the Obsidian configuration folder inside the vault. Default: `.obsidian`. Only change this if you have configured a custom config folder — the vast majority of users should leave it at the default. |
+
+<Warning>
+`vault_path` is a required field. If it is empty or points to a folder that does not contain the config folder specified by `config_folder`, every search command will return an error instead of results.
+</Warning>
+
+---
+
+## Main search (`o`)
+
+These variables control the behaviour of the primary `o` vault search.
+
+| Variable | Description |
+|----------|-------------|
+| `main_search_keyword` | The Alfred keyword that triggers the main search. Default: `o`. Change this if it conflicts with another workflow. |
+| `main_search_subtitle` | What to display in the result subtitle. Choose `parent` to show the parent folder path, or `tags` to show the note's tags. Default: `parent`. |
+| `remove_emojis` | When enabled, strips the workflow's built-in status emojis (bookmarked 🔖, recent 🕑) from result titles. Does not affect emojis you have added to your own note names. Default: off. |
+| `open_note_in_new` | Controls what `⌘ + ⏎` does: open in a new `tab` (default), a new `window`, or a `split` pane. |
+| `link_type_to_copy` | The format of the link copied when you press `⌃ + ⏎` on a result. Options: `Markdown Link` (Obsidian URI in a Markdown link, default), `Wikilink`, or `Obsidian URI`. |
+| `paste_instead_of_copy` | When enabled, `⌃ + ⏎` pastes the link directly instead of copying it to the clipboard. Default: off. |
+| `h_lvl_ignore` | Space-separated list of heading levels to hide from search results. Example: `h4 h5 h6` shows only H1–H3. Default: `h1 h5 h6`. |
+
+---
+
+## Appending
+
+These variables control the `fn + ⏎` append action available on most search results, and also apply to the scratchpad (`oo`).
+
+| Variable | Description |
+|----------|-------------|
+| `input_append` | Whether appending prompts you to type text (`manual`, default) or uses the current clipboard contents (`clipboard`). |
+| `open_after_appending` | When enabled, Obsidian opens the note immediately after text is appended. Default: on. Also applies to the scratchpad. |
+| `append_prefix` | A prefix string inserted before every appended entry. Supports [Alfred Dynamic Placeholders](https://www.alfredapp.com/help/workflows/advanced/placeholders/) — for example, `{date:short} ` prepends today's date. Default: empty. |
+
+---
+
+## New notes (`on`)
+
+These variables control where new notes are created and what content they start with.
+
+| Variable | Description |
+|----------|-------------|
+| `new_note_location` | Vault-relative path to the folder where `on` creates new notes. Example: `Inbox`. Leave empty to create notes in the vault root. |
+| `template_note_path` | Vault-relative path to a Markdown template note. Any `{{title}}` placeholder in the template is replaced with the new note's filename. Example: `Templates/Default.md`. Leave empty to create blank notes. |
+| `create_in_new_tab` | When set to `true`, new notes created by `on` always open in a new tab. When omitted or `false`, notes open in the current pane unless you use `⌘ + ⏎`. |
+
+<Tip>
+The `template_note_path` template is applied before any Templater or Folder Templates logic runs, so Templater can still process its own placeholders afterwards. However, if you use Templater's Folder Templates feature, those take precedence and the `template_note_path` setting is ignored for affected folders.
+</Tip>
+
+---
+
+## Scratchpad (`oo`)
+
+The scratchpad is a single designated note you can append to instantly from anywhere.
+
+| Variable | Description |
+|----------|-------------|
+| `scratchpad_note_path` | Vault-relative path to your scratchpad note. Append `#Heading` to target a specific section — for example, `Inbox/Scratchpad#Thoughts` appends text under the "Thoughts" heading. Supports [Alfred Dynamic Placeholders](https://www.alfredapp.com/help/workflows/advanced/placeholders/) so you can point to a daily note with a date-based path. |
+| `scratchpad_append_prefix` | A prefix inserted before each entry appended to the scratchpad. Default: `- [ ]` (a Markdown task checkbox). Supports Alfred Dynamic Placeholders for timestamps. |
+
+---
+
+## OCR & Screenshots
+
+Shimmering Obsidian can capture a screen region, run OCR on it via Tesseract, and save the result as a Markdown note — or save the image directly into your vault.
+
+| Variable | Description |
+|----------|-------------|
+| `ocr_languages` | Language codes for Tesseract, separated by `+`. Example: `eng+deu` for English and German. Default: `eng`. Find codes for your language at the [Tesseract data files page](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html). |
+| `ocr_prefix` | A prefix string inserted before the OCR text in the output note. Supports Alfred Dynamic Placeholders. Default: empty. |
+| `ocr_screenshot_file` | Absolute path to the Markdown file where OCR results are saved. When empty, results are appended to `{vault_path}/OCR-Screenshots.md`. Can point to a file outside your vault. |
+| `screenshot_path` | Absolute path to the folder where image screenshots are saved. When empty, images are saved to `{vault_path}/screenshots/`. |
+| `open_after_screenshot` | When enabled, Obsidian opens the note after a screenshot or OCR capture. Disable this to take screenshots in quick succession without switching to Obsidian. Default: on. |
+
+<Warning>
+OCR requires [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) to be installed. If you use Homebrew, run:
+
+```bash
+brew install tesseract tesseract-lang
+```
+
+The first time you use any screenshot feature, macOS may prompt you to grant Alfred screen recording permission. Do so under **System Settings → Privacy & Security → Screen Recording**.
+</Warning>
+
+---
+
+## Tag search (`ot`)
+
+| Variable | Description |
+|----------|-------------|
+| `merge_nested_tags` | When enabled, nested tags are merged into their parent. For example, `#inbox/to-read` and `#inbox/later` both appear under `#inbox`. Default: off. |
+
+---
+
+## Backup (`obackup`)
+
+| Variable | Description |
+|----------|-------------|
+| `backup_destination` | Absolute path to the folder where vault backup zip files are saved. Recommended: a folder outside the vault. Default: `~/Documents`. |
+| `max_number_of_bkps` | Maximum number of backups to keep. When the limit is reached, each new backup deletes the oldest. Range: 5–100. Default: 20. |
+
+<Tip>
+You can trigger `obackup` programmatically — useful for scheduled backups via launchd, cron, or Keyboard Maestro — using the following AppleScript:
+
+```applescript
+tell application id "com.runningwithcrayons.Alfred"
+    run trigger "backup-obsidian" in workflow "de.chris-grieser.shimmering-obsidian"
+end tell
+```
+
+Pass `no sound` as an argument to suppress the confirmation sound.
+</Tip>
+
+---
+
+## Dynamic Placeholders in path variables
+
+Several path variables — including `scratchpad_note_path`, `append_prefix`, `scratchpad_append_prefix`, and `ocr_prefix` — support Alfred's [Dynamic Placeholders](https://www.alfredapp.com/help/workflows/advanced/placeholders/). This lets you embed the current date, time, day of the week, or other dynamic values directly into paths and prefixes without any scripting.
+
+For example, setting `scratchpad_note_path` to `Journal/{date:YYYY-MM-DD}` will route each day's appended text to a date-named daily note automatically.
